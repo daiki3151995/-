@@ -6,9 +6,8 @@
   <title>おうちだいぼうけん ～なつやすみクエスト～</title>
   <style>
     :root {
-      --bg-color: #f0fdf4; /* 明るいライトグリーン */
+      --bg-color: #f0fdf4;
       --card-bg: #ffffff;
-      --primary: #4f46e5;
       --accent-gold: #f59e0b;
       --accent-green: #10b981;
       --accent-blue: #0284c7;
@@ -23,8 +22,7 @@
       box-sizing: border-box;
       user-select: none;
       -webkit-user-select: none;
-      margin: 0;
-      padding: 0;
+      margin: 0; padding: 0;
     }
 
     body {
@@ -37,7 +35,6 @@
       touch-action: manipulation;
     }
 
-    /* ヘッダー */
     header {
       background: #ffffff;
       border: 3px solid var(--accent-gold);
@@ -50,19 +47,9 @@
       box-shadow: 0 4px 12px rgba(245, 158, 11, 0.15);
     }
 
-    h1 {
-      font-size: 1.3rem;
-      color: #b45309;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
+    h1 { font-size: 1.3rem; color: #b45309; display: flex; align-items: center; gap: 8px; }
 
-    /* プレイヤー切替 */
-    .player-selector {
-      display: flex;
-      gap: 10px;
-    }
+    .player-selector { display: flex; gap: 10px; }
 
     .player-btn {
       background: #f1f5f9;
@@ -73,52 +60,27 @@
       font-size: 0.95rem;
       font-weight: bold;
       cursor: pointer;
-      transition: all 0.2s;
-      display: flex;
-      align-items: center;
-      gap: 6px;
+      display: flex; align-items: center; gap: 6px;
     }
 
     .player-btn.active#btn-oniichan {
-      background: #e0f2fe;
-      color: var(--accent-blue);
-      border-color: var(--accent-blue);
-      box-shadow: 0 2px 8px rgba(2, 132, 199, 0.3);
+      background: #e0f2fe; color: var(--accent-blue); border-color: var(--accent-blue);
     }
 
     .player-btn.active#btn-imouto {
-      background: #fce7f3;
-      color: var(--accent-pink);
-      border-color: var(--accent-pink);
-      box-shadow: 0 2px 8px rgba(236, 72, 153, 0.3);
+      background: #fce7f3; color: var(--accent-pink); border-color: var(--accent-pink);
     }
 
     .player-stats {
-      display: flex;
-      gap: 15px;
-      align-items: center;
-      background: #fffbebf5;
-      padding: 8px 16px;
-      border-radius: 14px;
-      border: 2px solid var(--accent-gold);
+      display: flex; gap: 15px; align-items: center;
+      background: #fffbebf5; padding: 8px 16px; border-radius: 14px; border: 2px solid var(--accent-gold);
     }
 
-    .stat-item {
-      font-size: 1.1rem;
-      font-weight: bold;
-      color: #92400e;
-    }
+    .stat-item { font-size: 1.1rem; font-weight: bold; color: #92400e; }
 
-    /* メインレイアウト */
-    .main-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 15px;
-    }
+    .main-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
 
-    @media (max-width: 900px) {
-      .main-grid { grid-template-columns: 1fr; }
-    }
+    @media (max-width: 900px) { .main-grid { grid-template-columns: 1fr; } }
 
     .card {
       background: var(--card-bg);
@@ -129,97 +91,50 @@
     }
 
     .card-title {
-      font-size: 1.1rem;
-      font-weight: bold;
-      color: #334155;
-      border-bottom: 2px solid #f1f5f9;
-      padding-bottom: 8px;
-      margin-bottom: 12px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+      font-size: 1.1rem; font-weight: bold; color: #334155;
+      border-bottom: 2px solid #f1f5f9; padding-bottom: 8px; margin-bottom: 12px;
+      display: flex; justify-content: space-between; align-items: center;
     }
 
-    /* クエストリスト */
-    .quest-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
+    .quest-list { display: flex; flex-direction: column; gap: 10px; }
 
     .quest-item {
-      background: #f8fafc;
-      border: 2px solid #e2e8f0;
-      border-radius: 14px;
-      padding: 10px 14px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+      background: #f8fafc; border: 2px solid #e2e8f0; border-radius: 14px;
+      padding: 10px 14px; display: flex; justify-content: space-between; align-items: center;
     }
 
     .quest-info h4 { font-size: 0.95rem; margin-bottom: 4px; color: #1e293b; }
     .quest-rewards { display: flex; gap: 6px; }
 
     .badge-pt {
-      background: #e0f2fe;
-      color: var(--accent-blue);
-      border: 1px solid #7dd3fc;
-      padding: 2px 8px;
-      border-radius: 6px;
-      font-size: 0.8rem;
-      font-weight: bold;
+      background: #e0f2fe; color: var(--accent-blue); border: 1px solid #7dd3fc;
+      padding: 2px 8px; border-radius: 6px; font-size: 0.8rem; font-weight: bold;
     }
 
     .badge-coin {
-      background: #fef3c7;
-      color: #b45309;
-      border: 1px solid #fde68a;
-      padding: 2px 8px;
-      border-radius: 6px;
-      font-size: 0.8rem;
-      font-weight: bold;
+      background: #fef3c7; color: #b45309; border: 1px solid #fde68a;
+      padding: 2px 8px; border-radius: 6px; font-size: 0.8rem; font-weight: bold;
     }
 
     .btn-clear {
-      background: var(--accent-green);
-      color: white;
-      border: none;
-      padding: 8px 14px;
-      border-radius: 10px;
-      font-weight: bold;
-      font-size: 0.85rem;
-      cursor: pointer;
-      box-shadow: 0 2px 4px rgba(16, 185, 129, 0.3);
+      background: var(--accent-green); color: white; border: none;
+      padding: 8px 14px; border-radius: 10px; font-weight: bold; font-size: 0.85rem; cursor: pointer;
     }
 
-    /* 予約ボード */
     .schedule-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-      max-height: 280px;
-      overflow-y: auto;
-      padding-right: 5px;
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px;
+      max-height: 280px; overflow-y: auto; padding-right: 5px;
     }
 
     .slot {
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
-      border-radius: 8px;
-      padding: 8px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+      background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px;
+      padding: 8px; display: flex; justify-content: space-between; align-items: center;
     }
 
     .slot-time { font-weight: bold; font-size: 0.85rem; color: #475569; }
 
     .slot-status {
-      padding: 4px 8px;
-      border-radius: 6px;
-      font-size: 0.8rem;
-      font-weight: bold;
-      cursor: pointer;
+      padding: 4px 8px; border-radius: 6px; font-size: 0.8rem; font-weight: bold; cursor: pointer;
     }
 
     .status-empty { background: #e2e8f0; color: #64748b; }
@@ -227,108 +142,48 @@
     .status-imouto { background: var(--accent-pink); color: white; }
     .status-futago { background: var(--accent-gold); color: white; }
 
-    /* キャラクタータイマーエリア */
     .timer-card {
-      background: #ffffff;
-      border: 3px solid var(--accent-blue);
-      border-radius: 20px;
-      padding: 15px;
-      margin-top: 15px;
-      text-align: center;
-      position: relative;
+      background: #ffffff; border: 3px solid var(--accent-blue); border-radius: 20px;
+      padding: 15px; margin-top: 15px; text-align: center;
     }
 
-    .timer-card.imouto-mode {
-      border-color: var(--accent-pink);
-    }
+    .timer-card.imouto-mode { border-color: var(--accent-pink); }
 
-    .char-avatar {
-      font-size: 2.5rem;
-      margin-bottom: 2px;
-    }
-
-    .timer-title {
-      font-size: 0.9rem;
-      font-weight: bold;
-      color: var(--text-dim);
-    }
-
-    .timer-time {
-      font-size: 3rem;
-      font-weight: bold;
-      font-family: monospace;
-      color: #0f172a;
-      margin: 5px 0;
-    }
+    .char-avatar { font-size: 2.5rem; margin-bottom: 2px; }
+    .timer-title { font-size: 0.9rem; font-weight: bold; color: var(--text-dim); }
+    .timer-time { font-size: 3rem; font-weight: bold; font-family: monospace; color: #0f172a; margin: 5px 0; }
 
     .btn-add-time {
-      background: linear-gradient(135deg, #f59e0b, #d97706);
-      color: white;
-      border: none;
-      padding: 10px 18px;
-      border-radius: 12px;
-      font-size: 0.95rem;
-      font-weight: bold;
-      cursor: pointer;
-      box-shadow: 0 3px 6px rgba(245, 158, 11, 0.3);
-      margin-bottom: 10px;
+      background: linear-gradient(135deg, #f59e0b, #d97706); color: white; border: none;
+      padding: 10px 18px; border-radius: 12px; font-size: 0.95rem; font-weight: bold;
+      cursor: pointer; margin-bottom: 10px;
     }
 
-    .timer-controls {
-      display: flex;
-      justify-content: center;
-      gap: 10px;
-    }
+    .timer-controls { display: flex; justify-content: center; gap: 10px; }
 
     .btn-timer {
-      padding: 8px 18px;
-      border-radius: 10px;
-      font-size: 0.9rem;
-      font-weight: bold;
-      border: none;
-      cursor: pointer;
+      padding: 8px 18px; border-radius: 10px; font-size: 0.9rem; font-weight: bold; border: none; cursor: pointer;
     }
 
     .btn-start { background: var(--accent-green); color: white; }
     .btn-stop { background: var(--accent-red); color: white; }
     .btn-reset { background: #64748b; color: white; }
 
-    /* モーダル等 */
-    .parent-controls {
-      margin-top: 15px;
-      display: flex;
-      justify-content: flex-end;
-    }
+    .parent-controls { margin-top: 15px; display: flex; justify-content: flex-end; }
 
     .btn-parent {
-      background: #ffffff;
-      border: 2px solid var(--accent-purple);
-      color: var(--accent-purple);
-      padding: 6px 14px;
-      border-radius: 10px;
-      font-size: 0.8rem;
-      font-weight: bold;
-      cursor: pointer;
+      background: #ffffff; border: 2px solid var(--accent-purple); color: var(--accent-purple);
+      padding: 6px 14px; border-radius: 10px; font-size: 0.8rem; font-weight: bold; cursor: pointer;
     }
 
     .modal-overlay {
-      display: none;
-      position: fixed;
-      top: 0; left: 0; right: 0; bottom: 0;
-      background: rgba(0,0,0,0.5);
-      z-index: 1000;
-      justify-content: center;
-      align-items: center;
+      display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0,0,0,0.5); z-index: 1000; justify-content: center; align-items: center;
     }
 
     .modal-card {
-      background: #ffffff;
-      border-radius: 20px;
-      padding: 20px;
-      width: 90%;
-      max-width: 500px;
-      max-height: 90vh;
-      overflow-y: auto;
+      background: #ffffff; border-radius: 20px; padding: 20px;
+      width: 90%; max-width: 520px; max-height: 90vh; overflow-y: auto;
     }
 
     .form-group { margin-bottom: 12px; }
@@ -337,12 +192,17 @@
     .btn-modal { padding: 8px 14px; border-radius: 8px; border: none; font-weight: bold; cursor: pointer; }
     .btn-save { background: var(--accent-green); color: white; }
     .btn-cancel { background: #94a3b8; color: white; }
-    .btn-delete { background: var(--accent-red); color: white; padding: 4px 8px; font-size: 0.75rem; border-radius: 6px; border:none; }
+    .btn-delete { background: var(--accent-red); color: white; padding: 6px 10px; font-size: 0.8rem; border-radius: 6px; border:none; cursor:pointer; }
+    .btn-edit-save { background: var(--accent-blue); color: white; padding: 6px 10px; font-size: 0.8rem; border-radius: 6px; border:none; cursor:pointer; }
+
+    .edit-quest-row {
+      background: #f8fafc; padding: 10px; border-radius: 10px; border: 1px solid #cbd5e1;
+      display: flex; flex-direction: column; gap: 6px; margin-bottom: 8px;
+    }
   </style>
 </head>
 <body>
 
-  <!-- ヘッダー -->
   <header>
     <h1>⚔️ おうちだいぼうけん</h1>
     <div class="player-selector">
@@ -359,27 +219,20 @@
     </div>
   </header>
 
-  <!-- メインコンテンツ -->
   <div class="main-grid">
-
-    <!-- 左カラム：クエスト（お手伝い） -->
+    <!-- クエスト -->
     <div class="card">
-      <div class="card-title">
-        <span>📜 クエスト（おてつだい）</span>
-      </div>
+      <div class="card-title">📜 クエスト（おてつだい）</div>
       <div class="quest-list" id="quest-container"></div>
     </div>
 
-    <!-- 右カラム：予約＆個別のキャラクタータイマー -->
+    <!-- 予約＆タイマー -->
     <div>
       <div class="card">
-        <div class="card-title">
-          <span>🗺️ じかん よやくボード (1枠 30分)</span>
-        </div>
+        <div class="card-title">🗺️ じかん よやくボード (ぽいんと消費なし)</div>
         <div class="schedule-grid" id="schedule-container"></div>
       </div>
 
-      <!-- キャラクタータイマーエリア -->
       <div class="timer-card" id="timer-card-bg">
         <div class="char-avatar" id="timer-avatar">⚔️</div>
         <div class="timer-title" id="timer-title-text">けいとくん のタイマー</div>
@@ -396,14 +249,13 @@
         </div>
       </div>
     </div>
-
   </div>
 
   <div class="parent-controls">
     <button class="btn-parent" onclick="openParentAuth()">🔒 ほごしゃモード</button>
   </div>
 
-  <!-- 親用モーダル -->
+  <!-- 保護者モードモーダル -->
   <div class="modal-overlay" id="parent-modal">
     <div class="modal-card">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px;">
@@ -411,7 +263,7 @@
         <button class="btn-modal btn-cancel" onclick="closeModal()">✕ 閉じる</button>
       </div>
 
-      <!-- ポイント残高編集 -->
+      <!-- 残高編集 -->
       <div style="border-bottom: 1px solid #e2e8f0; padding-bottom: 12px; margin-bottom: 12px;">
         <h4 style="color:#b45309; margin-bottom:8px; font-size:0.9rem;">👤 ポイント・お小遣い設定</h4>
         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
@@ -433,19 +285,19 @@
         <button class="btn-modal btn-save" onclick="saveStatsDirectly()" style="width:100%;">更新する</button>
       </div>
 
-      <!-- クエスト編集 -->
+      <!-- クエスト直接編集＆追加 -->
       <div>
-        <h4 style="color:#b45309; margin-bottom:8px; font-size:0.9rem;">📜 クエスト編集・追加</h4>
-        <div id="edit-quest-list" style="display:flex; flex-direction:column; gap:6px; margin-bottom:10px;"></div>
+        <h4 style="color:#b45309; margin-bottom:8px; font-size:0.9rem;">📜 既存クエストの編集・削除</h4>
+        <div id="edit-quest-list" style="margin-bottom:12px;"></div>
 
         <div style="background:#f8fafc; padding:10px; border-radius:10px; border:1px dashed #cbd5e1;">
-          <h5 style="margin-bottom:6px; color:var(--accent-blue); font-size:0.85rem;">＋ 新しいお手伝い</h5>
+          <h5 style="margin-bottom:6px; color:var(--accent-blue); font-size:0.85rem;">＋ 新しいお手伝いを追加</h5>
           <input type="text" id="new-q-title" class="form-control" placeholder="お手伝いのなまえ" style="margin-bottom:6px;">
           <div style="display:grid; grid-template-columns: 1fr 1fr; gap:6px; margin-bottom:6px;">
-            <input type="number" id="new-q-pt" class="form-control" placeholder="pt">
-            <input type="number" id="new-q-coin" class="form-control" step="10" placeholder="円">
+            <input type="number" id="new-q-pt" class="form-control" placeholder="獲得pt">
+            <input type="number" id="new-q-coin" class="form-control" step="10" placeholder="獲得円">
           </div>
-          <button class="btn-modal btn-save" onclick="addNewQuest()" style="width:100%;">追加</button>
+          <button class="btn-modal btn-save" onclick="addNewQuest()" style="width:100%;">追加する</button>
         </div>
       </div>
 
@@ -457,9 +309,9 @@
 
   <script>
     let currentPlayer = 'oniichan';
-    const PARENT_PIN = "1234"; // 保護者用暗証番号
+    const PARENT_PIN = "1234";
 
-    let appData = JSON.parse(localStorage.getItem('boeken_data_v3')) || {
+    let appData = JSON.parse(localStorage.getItem('boeken_data_v4')) || {
       players: {
         oniichan: { pt: 0, coin: 0, timerSeconds: 0 },
         imouto: { pt: 0, coin: 0, timerSeconds: 0 }
@@ -491,18 +343,15 @@
     }
 
     function saveData() {
-      localStorage.setItem('boeken_data_v3', JSON.stringify(appData));
+      localStorage.setItem('boeken_data_v4', JSON.stringify(appData));
       renderStats();
     }
 
-    // プレイヤー切替（けいとくん ⇔ みれいちゃん）
     function switchPlayer(player) {
-      stopTimer(); // 切り替え時はタイマー停止
+      stopTimer();
       currentPlayer = player;
-
       document.getElementById('btn-oniichan').classList.toggle('active', player === 'oniichan');
       document.getElementById('btn-imouto').classList.toggle('active', player === 'imouto');
-
       renderStats();
       updateTimerCardUI();
     }
@@ -563,6 +412,7 @@
       });
     }
 
+    // 予約ロジック（ポイント消費ゼロに変更）
     function toggleSlot(time) {
       const currentStatus = appData.schedule[time] || 'empty';
 
@@ -572,27 +422,20 @@
       }
 
       if (currentStatus === 'empty') {
-        if (appData.players[currentPlayer].pt >= 30) {
-          appData.players[currentPlayer].pt -= 30;
-          appData.schedule[time] = currentPlayer;
-          saveData();
-          renderSchedule();
-        } else {
-          alert('ポイントが たりないよ！\nおてつだいで 30pt ためてね。');
-        }
+        // 無料で予約可能
+        appData.schedule[time] = currentPlayer;
+        saveData();
+        renderSchedule();
       } else if (currentStatus === currentPlayer) {
-        if (confirm('よやくを キャンセルして ポイントを もどしますか？')) {
-          appData.players[currentPlayer].pt += 30;
-          delete appData.schedule[time];
-          saveData();
-          renderSchedule();
-        }
+        // 解除
+        delete appData.schedule[time];
+        saveData();
+        renderSchedule();
       } else {
         alert('ほかの人が よやくしている 時間だよ！');
       }
     }
 
-    // --- タイマー＆ポイント消費ロジック ---
     let timerInterval = null;
 
     function updateTimerCardUI() {
@@ -620,7 +463,6 @@
       document.getElementById('timer-count').innerText = `${m}:${s}`;
     }
 
-    // 10pt消費して10分加算
     function add10MinWithPt() {
       if (appData.players[currentPlayer].pt >= 10) {
         appData.players[currentPlayer].pt -= 10;
@@ -646,7 +488,7 @@
           saveData();
         } else {
           stopTimer();
-          playAlarmSound(); // 音を鳴らす
+          playAlarmSound();
           alert('🔔 じかんになりました！ つぎの いどうを しよう！');
         }
       }, 1000);
@@ -664,33 +506,29 @@
       updateTimerDisplay();
     }
 
-    // WEB Audio APIを使ったピピッ音（アラーム sound）
     function playAlarmSound() {
       try {
         const ctx = new (window.AudioContext || window.webkitAudioContext)();
         const osc = ctx.createOscillator();
         const gain = ctx.createGain();
         osc.type = 'sine';
-        osc.frequency.setValueAtTime(587.33, ctx.currentTime); // D5
-        osc.frequency.setValueAtTime(880, ctx.currentTime + 0.15); // A5
+        osc.frequency.setValueAtTime(587.33, ctx.currentTime);
+        osc.frequency.setValueAtTime(880, ctx.currentTime + 0.15);
         gain.gain.setValueAtTime(0.3, ctx.currentTime);
         osc.connect(gain);
         gain.connect(ctx.destination);
         osc.start();
         osc.stop(ctx.currentTime + 0.6);
       } catch (e) {
-        console.log("Audio play failed", e);
+        console.log("Audio play error", e);
       }
     }
 
-    // --- 管理モード ---
+    // --- 保護者モード ---
     function openParentAuth() {
       const pin = prompt("【保護者認証】暗証番号を入力してください (初期値: 1234):");
-      if (pin === PARENT_PIN) {
-        openParentModal();
-      } else if (pin !== null) {
-        alert("暗証番号が違います。");
-      }
+      if (pin === PARENT_PIN) openParentModal();
+      else if (pin !== null) alert("暗証番号が違います。");
     }
 
     function openParentModal() {
@@ -717,20 +555,41 @@
       alert("設定を保存しました！");
     }
 
+    // 既存クエストの編集・保存対応の描写
     function renderEditQuestList() {
       const container = document.getElementById('edit-quest-list');
       container.innerHTML = '';
       appData.quests.forEach((q, index) => {
-        const item = document.createElement('div');
-        item.style = "display:flex; justify-content:space-between; align-items:center; background:#f8fafc; padding:6px 10px; border-radius:6px; border:1px solid #cbd5e1;";
-        item.innerHTML = `
-          <div style="font-size:0.8rem;">
-            <b>${q.title}</b> (+${q.pt}pt / +${q.coin}円)
+        const row = document.createElement('div');
+        row.className = 'edit-quest-row';
+        row.innerHTML = `
+          <input type="text" id="edit-q-title-${index}" class="form-control" value="${q.title}">
+          <div style="display:flex; gap:6px; align-items:center;">
+            <input type="number" id="edit-q-pt-${index}" class="form-control" value="${q.pt}" style="width:70px;"> pt
+            <input type="number" id="edit-q-coin-${index}" class="form-control" value="${q.coin}" step="10" style="width:80px;"> 円
+            <button class="btn-edit-save" onclick="updateQuest(${index})">保存</button>
+            <button class="btn-delete" onclick="deleteQuest(${index})">削除</button>
           </div>
-          <button class="btn-delete" onclick="deleteQuest(${index})">削除</button>
         `;
-        container.appendChild(item);
+        container.appendChild(row);
       });
+    }
+
+    function updateQuest(index) {
+      const title = document.getElementById(`edit-q-title-${index}`).value.trim();
+      const pt = parseInt(document.getElementById(`edit-q-pt-${index}`).value) || 0;
+      let coin = parseInt(document.getElementById(`edit-q-coin-${index}`).value) || 0;
+      coin = Math.round(coin / 10) * 10;
+
+      if (!title) return alert("タイトルを入力してください");
+
+      appData.quests[index].title = title;
+      appData.quests[index].pt = pt;
+      appData.quests[index].coin = coin;
+
+      saveData();
+      renderQuests();
+      alert("お手伝いを更新しました！");
     }
 
     function addNewQuest() {
@@ -752,7 +611,7 @@
     }
 
     function deleteQuest(index) {
-      if (confirm("削除しますか？")) {
+      if (confirm("このお手伝いを削除しますか？")) {
         appData.quests.splice(index, 1);
         saveData();
         renderQuests();
@@ -762,7 +621,7 @@
 
     function resetAllData() {
       if (confirm('全データを初期化しますか？')) {
-        localStorage.removeItem('boeken_data_v3');
+        localStorage.removeItem('boeken_data_v4');
         location.reload();
       }
     }
