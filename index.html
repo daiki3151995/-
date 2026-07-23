@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>おうちだいぼうけん ～なつやすみクエスト～</title>
   <style>
-    /* 基本（男の子モード：けいとくん） */
     :root {
       --bg-color: #f0f9ff;
       --bg-pattern: #bae6fd;
@@ -21,7 +20,6 @@
       --text-dim: #475569;
     }
 
-    /* 女の子モード（みれいちゃん） */
     body.mode-imouto {
       --bg-color: #fdf2f8;
       --bg-pattern: #fbcfe8;
@@ -98,7 +96,6 @@
 
     .stat-item { font-size: 1.1rem; font-weight: bold; color: #b45309; }
 
-    /* ビュー切替タブ */
     .view-tabs { display: flex; gap: 10px; margin-bottom: 15px; }
 
     .tab-btn {
@@ -246,8 +243,8 @@
     .btn-delete { background: var(--accent-red); color: white; padding: 6px 10px; font-size: 0.8rem; border-radius: 6px; border:none; cursor:pointer; }
     .btn-edit-save { background: #0284c7; color: white; padding: 6px 10px; font-size: 0.8rem; border-radius: 6px; border:none; cursor:pointer; }
     .btn-copy { background: var(--accent-purple); color: white; padding: 6px 10px; font-size: 0.8rem; border-radius: 6px; border:none; cursor:pointer; }
+    .btn-deduct { background: var(--accent-red); color: white; padding: 8px 12px; font-size: 0.85rem; border-radius: 8px; border:none; cursor:pointer; font-weight:bold; }
 
-    /* pt選択ボタン */
     .pt-selector-group { display: flex; gap: 8px; }
     .pt-btn {
       flex: 1; padding: 6px 0; border: 2px solid #cbd5e1; border-radius: 8px; background: #ffffff;
@@ -258,6 +255,11 @@
     .edit-quest-row {
       background: #f8fafc; padding: 10px; border-radius: 10px; border: 1px solid #cbd5e1;
       display: flex; flex-direction: column; gap: 8px; margin-bottom: 8px;
+    }
+
+    .pay-box {
+      background: #fef2f2; border: 1px solid #fca5a5; border-radius: 12px;
+      padding: 10px; margin-bottom: 12px;
     }
   </style>
 </head>
@@ -284,7 +286,6 @@
     <button class="tab-btn" id="tab-history" onclick="switchView('history')">📊 かんりょう 履歴</button>
   </div>
 
-  <!-- メイン画面 -->
   <div id="view-main" class="main-grid">
     <div class="card">
       <div class="card-title">📜 クエスト（おてつだい）</div>
@@ -315,10 +316,8 @@
     </div>
   </div>
 
-  <!-- 履歴画面 -->
   <div id="view-history" class="card" style="display: none;">
     <div class="card-title">📊 達成したクエストの履歴</div>
-    
     <div class="history-filter">
       <div>
         <label style="font-size: 0.85rem; font-weight: bold; color: var(--text-dim);">絞り込み年月：</label>
@@ -333,7 +332,6 @@
         </select>
       </div>
     </div>
-
     <div id="history-container"></div>
   </div>
 
@@ -341,7 +339,7 @@
     <button class="btn-parent" onclick="openParentAuth()">🔒 ほごしゃモード</button>
   </div>
 
-  <!-- 予約ダイアログモーダル -->
+  <!-- 予約ダイアログ -->
   <div class="modal-overlay" id="slot-modal">
     <div class="modal-card" style="max-width:320px; text-align:center;">
       <h3 style="margin-bottom:12px; color:var(--text-main);" id="slot-modal-title">時間枠の予約</h3>
@@ -364,9 +362,22 @@
         <button class="btn-modal btn-cancel" onclick="closeModal()">✕ 閉じる</button>
       </div>
 
-      <!-- 残高設定 -->
+      <!-- お小遣い精算（渡して引く機能） -->
+      <div class="pay-box">
+        <h4 style="color:#991b1b; margin-bottom:6px; font-size:0.9rem;">💸 お小遣いを渡す（残高から引き落とし）</h4>
+        <div style="display:flex; gap:6px; align-items:center;">
+          <select id="pay-target-user" class="form-control" style="width:120px;">
+            <option value="oniichan">けいとくん</option>
+            <option value="imouto">みれいちゃん</option>
+          </select>
+          <input type="number" id="pay-amount" class="form-control" placeholder="渡した金額(円)" step="10">
+          <button class="btn-deduct" onclick="payOutMoney()">引く</button>
+        </div>
+      </div>
+
+      <!-- 残高直接設定 -->
       <div style="border-bottom: 1px solid #e2e8f0; padding-bottom: 12px; margin-bottom: 12px;">
-        <h4 style="color:#b45309; margin-bottom:8px; font-size:0.9rem;">👤 ポイント・お小遣い設定</h4>
+        <h4 style="color:#b45309; margin-bottom:8px; font-size:0.9rem;">👤 ポイント・お小遣い 残高の直接変更</h4>
         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
           <div class="form-group">
             <label>けいとくん (pt / 円)</label>
@@ -383,7 +394,7 @@
             </div>
           </div>
         </div>
-        <button class="btn-modal btn-save" onclick="saveStatsDirectly()" style="width:100%;">更新する</button>
+        <button class="btn-modal btn-save" onclick="saveStatsDirectly()" style="width:100%;">手動保存する</button>
       </div>
 
       <!-- クエスト編集 -->
@@ -419,7 +430,10 @@
     let selectedNewPtValue = 10;
     const PARENT_PIN = "1234";
 
-    let appData = JSON.parse(localStorage.getItem('boeken_data_v6')) || {
+    // 固定されたローカルストレージのキー（アップデート時も維持するためのキー）
+    const STORAGE_KEY = 'ouchi_boeken_persistent_data_store';
+
+    const defaultData = {
       players: {
         oniichan: { pt: 0, coin: 0, timerSeconds: 0 },
         imouto: { pt: 0, coin: 0, timerSeconds: 0 }
@@ -434,6 +448,39 @@
       history: [],
       lastLoginDate: ""
     };
+
+    // アップデート対策用データ読み込み（旧バージョンのデータ救済処理を含む）
+    function loadSavedData() {
+      let saved = localStorage.getItem(STORAGE_KEY);
+      
+      // もし固定キーにデータが無く旧バージョンのデータがあれば引き継ぐ
+      if (!saved) {
+        const oldKeys = ['boeken_data_v6', 'boeken_data_v5', 'boeken_data_v4'];
+        for (let key of oldKeys) {
+          const oldData = localStorage.getItem(key);
+          if (oldData) {
+            saved = oldData;
+            break;
+          }
+        }
+      }
+
+      if (!saved) return defaultData;
+
+      try {
+        const parsed = JSON.parse(saved);
+        // 不足しているキーの安全なマージ
+        return {
+          ...defaultData,
+          ...parsed,
+          players: { ...defaultData.players, ...(parsed.players || {}) }
+        };
+      } catch (e) {
+        return defaultData;
+      }
+    }
+
+    let appData = loadSavedData();
 
     const timeSlots = [];
     for (let h = 8; h <= 20; h++) {
@@ -466,7 +513,7 @@
     }
 
     function saveData() {
-      localStorage.setItem('boeken_data_v6', JSON.stringify(appData));
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
       renderStats();
     }
 
@@ -482,7 +529,6 @@
       }
     }
 
-    // プレイヤー切り替え＆全体のテーマカラー刷新
     function switchPlayer(player) {
       stopTimer();
       currentPlayer = player;
@@ -570,7 +616,6 @@
       });
     }
 
-    // 予約枠の割り当てポップアップ
     function openSlotModal(time) {
       selectedSlotTime = time;
       document.getElementById('slot-modal-title').innerText = `${time} の予約設定`;
@@ -597,7 +642,6 @@
     let timerInterval = null;
 
     function updateTimerCardUI() {
-      const card = document.getElementById('timer-card-bg');
       const avatar = document.getElementById('timer-avatar');
       const title = document.getElementById('timer-title-text');
 
@@ -770,6 +814,36 @@
       document.getElementById('parent-modal').style.display = 'none';
     }
 
+    // お小遣い精算（渡した分の差し引き機能）
+    function payOutMoney() {
+      const targetUser = document.getElementById('pay-target-user').value;
+      const amountInput = document.getElementById('pay-amount');
+      const amount = parseInt(amountInput.value) || 0;
+
+      if (amount <= 0) {
+        alert("渡した金額を入力してください。");
+        return;
+      }
+
+      const name = targetUser === 'oniichan' ? 'けいとくん' : 'みれいちゃん';
+      const currentCoin = appData.players[targetUser].coin;
+
+      if (amount > currentCoin) {
+        if (!confirm(`${name}の現在のお小遣い残高（${currentCoin}円）よりも大きい金額です。マイナス表記になっても続けますか？`)) {
+          return;
+        }
+      }
+
+      appData.players[targetUser].coin -= amount;
+      saveData();
+
+      // モーダル内の入力欄を同期更新
+      document.getElementById(`edit-${targetUser}-coin`).value = appData.players[targetUser].coin;
+      amountInput.value = '';
+
+      alert(`💸 ${name} に ${amount}円 を渡しました！\n残りの残高: ${appData.players[targetUser].coin}円`);
+    }
+
     function saveStatsDirectly() {
       appData.players.oniichan.pt = parseInt(document.getElementById('edit-oniichan-pt').value) || 0;
       appData.players.oniichan.coin = parseInt(document.getElementById('edit-oniichan-coin').value) || 0;
@@ -780,7 +854,6 @@
       alert("設定を保存しました！");
     }
 
-    // クエスト編集リストの描写（ボタン選択式pt & 複製ボタン対応）
     function renderEditQuestList() {
       const container = document.getElementById('edit-quest-list');
       container.innerHTML = '';
@@ -838,7 +911,6 @@
       alert("お手伝いを更新しました！");
     }
 
-    // クエストの複製
     function duplicateQuest(index) {
       const target = appData.quests[index];
       const copied = {
@@ -880,7 +952,7 @@
 
     function resetAllData() {
       if (confirm('全データを初期化しますか？')) {
-        localStorage.removeItem('boeken_data_v6');
+        localStorage.removeItem(STORAGE_KEY);
         location.reload();
       }
     }
